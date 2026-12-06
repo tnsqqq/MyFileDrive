@@ -1,4 +1,4 @@
-import { Show, SignUpButton, UserButton } from "@clerk/nextjs";
+import { Show, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowRight, Cloud, LockKeyhole, ShieldCheck } from "lucide-react";
@@ -41,14 +41,6 @@ export default function Home() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
           <Suspense>
-            <Show when="signed-out">
-              <SignUpButton mode="modal">
-                <button type="button" className="flex items-center gap-2 rounded-3xl bg-[#9fe870] px-7 py-4 font-semibold transition hover:bg-[#cdffad]">
-                  Get started
-                  <ArrowRight size={18} />
-                </button>
-              </SignUpButton>
-            </Show>
             <Show when="signed-in">
               <Link href="/drive" className="flex items-center gap-2 rounded-3xl bg-[#9fe870] px-7 py-4 font-semibold transition hover:bg-[#cdffad]">
                 Open MyFileDrive <ArrowRight size={18} />
