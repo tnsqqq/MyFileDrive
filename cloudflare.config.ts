@@ -24,6 +24,8 @@ export default defineConfig({
       NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL: bindings.text("/drive"),
       NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL: bindings.text("/drive"),
       AWS_REGION: bindings.text("ap-southeast-2"),
+      AWS_ACCESS_KEY_ID: bindings.secret(),
+      AWS_SECRET_ACCESS_KEY: bindings.secret(),
       S3_BUCKET_NAME: bindings.text("s3ui-bucket1"),
       MAX_UPLOAD_BYTES: bindings.text("104857600"),
     },
