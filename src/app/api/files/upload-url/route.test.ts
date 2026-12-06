@@ -1,4 +1,3 @@
-import { HeadObjectCommand } from "@aws-sdk/client-s3";
 import { mockClient } from "aws-sdk-client-mock";
 import { NextRequest } from "next/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -92,10 +91,6 @@ describe("POST /api/files/upload-url", () => {
 
   it("creates a presigned POST for an available key", async () => {
     vi.mocked(requireUser).mockResolvedValue("user_a");
-    s3Mock.on(HeadObjectCommand).rejects({
-      name: "NotFound",
-      $metadata: { httpStatusCode: 404 },
-    });
     vi.mocked(createPresignedPost).mockResolvedValue({
       url: "https://s3.example.com/test-bucket",
       fields: { key: "users/user_a/file.txt" },

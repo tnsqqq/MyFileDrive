@@ -1,4 +1,3 @@
-import { HeadObjectCommand } from "@aws-sdk/client-s3";
 import { createPresignedPost } from "@aws-sdk/s3-presigned-post";
 import { NextRequest } from "next/server";
 import { z } from "zod";
@@ -16,12 +15,6 @@ const uploadSchema = z.object({
   size: z.number().int().positive(),
 });
 
-function suffixedFilename(filename: string, attempt: number): string {
-  if (attempt === 0) return filename;
-  const dot = filename.lastIndexOf(".");
-  if (dot <= 0) return `${filename} (${attempt})`;
-  return `${filename.slice(0, dot)} (${attempt})${filename.slice(dot)}`;
-}
 
 export async function POST(request: NextRequest) {
   let userId: string;
@@ -55,54 +48,22 @@ export async function POST(request: NextRequest) {
     const folderPath = sanitizePath(parsed.data.path);
     const filename = sanitizePath(parsed.data.filename);
 
-    let candidate = filename;
-    for (let attempt = 0; attempt < 1000; attempt += 1) {
-      candidate = suffixedFilename(filename, attempt);
-      const relativePath = folderPath
-        ? `${folderPath}/${randomUUID()}-${candidate}`
-        : `${randomUUID()}-${candidate}`;
-      const key = buildKey(userId, relativePath);
-
-      try {
-        await s3Client.send(
-          new HeadObjectCommand({ Bucket: getBucketName(), Key: key }),
-        );
-      } catch (error) {
-        const statusCode =
-          error &&
-          typeof error === "object" &&
-          "$metadata" in error &&
-          typeof error.$metadata === "object" &&
-          error.$metadata &&
-          "httpStatusCode" in error.$metadata
-            ? error.$metadata.httpStatusCode
-            : undefined;
-        const isNotFound =
-          statusCode === 404 ||
-          (error &&
-            typeof error === "object" &&
-            "name" in error &&
-            (error.name === "NotFound" || error.name === "NoSuchKey"));
-
-        if (isNotFound) {
-          const post = await createPresignedPost(s3Client, {
-            Bucket: getBucketName(),
-            Key: key,
-            Expires: 300,
-            Conditions: [
-              ["content-length-range", 1, getMaxUploadBytes()],
-              { key },
-              ["starts-with", "$Content-Type", parsed.data.contentType],
-            ],
-            Fields: { "Content-Type": parsed.data.contentType },
-          });
-          return Response.json({ ...post, key });
-        }
-        throw error;
-      }
-    }
-
-    return Response.json({ error: "Could not choose a filename" }, { status: 409 });
+    const relativePath = folderPath
+      ? `${folderPath}/${randomUUID()}-${filename}`
+      : `${randomUUID()}-${filename}`;
+    const key = buildKey(userId, relativePath);
+    const post = await createPresignedPost(s3Client, {
+      Bucket: getBucketName(),
+      Key: key,
+      Expires: 300,
+      Conditions: [
+        ["content-length-range", 1, getMaxUploadBytes()],
+        { key },
+        ["starts-with", "$Content-Type", parsed.data.contentType],
+      ],
+      Fields: { "Content-Type": parsed.data.contentType },
+    });
+    return Response.json({ ...post, key });
   } catch (error) {
     if (error instanceof Error && error.message === "Invalid path") {
       return Response.json({ error: "Invalid path" }, { status: 400 });

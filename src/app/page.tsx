@@ -15,16 +15,6 @@ export default function Home() {
         </Link>
         <Suspense>
           <div className="flex items-center gap-2">
-            <Show when="signed-out">
-              <Link href="/sign-in" className="rounded-3xl px-4 py-3 text-sm font-semibold">
-                Sign in
-              </Link>
-              <SignUpButton mode="modal">
-                <button type="button" className="rounded-3xl bg-[#9fe870] px-5 py-3 text-sm font-semibold transition hover:bg-[#cdffad]">
-                  Get started
-                </button>
-              </SignUpButton>
-            </Show>
             <Show when="signed-in">
               <Link href="/drive" className="flex items-center gap-2 rounded-3xl bg-[#9fe870] px-5 py-3 text-sm font-semibold transition hover:bg-[#cdffad]">
                 Open drive <ArrowRight size={16} />
