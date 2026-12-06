@@ -3,6 +3,8 @@
 MyFileDrive is a private cloud file manager built with Next.js App Router,
 Clerk authentication, and AWS S3.
 
+https://myfiledrive.tnsqqqbaliyan.workers.dev
+
 ## Architecture
 
 ```text
