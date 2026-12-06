@@ -1,0 +1,28 @@
+{
+  "name": "myfiledrive",
+  "account_id": "d29459db36c8b86ee747d5854eeec591",
+  "compatibility_date": "2026-12-06",
+  "main": ".cloudflare/output/v1/workers/default/bundle/index.js",
+  "assets": {
+    "directory": ".cloudflare/output/v1/workers/default/assets",
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    "html_handling": "none"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "VINEXT_KV_CACHE",
+      "id": "2b430c232d944c598700acc58a0e0d38"
+    }
+  ],
+  "vars": {
+    "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY": "pk_test_Y2hlZXJmdWwtZ3JhY2tsZS0yNzQ4LmNsZXJrLmFjY291bnRzLmRldiQ",
+    "NEXT_PUBLIC_CLERK_SIGN_IN_URL": "/sign-in",
+    "NEXT_PUBLIC_CLERK_SIGN_UP_URL": "/sign-up",
+    "NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL": "/drive",
+    "NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL": "/drive",
+    "AWS_REGION": "ap-southeast-2",
+    "S3_BUCKET_NAME": "s3ui-bucket1",
+    "MAX_UPLOAD_BYTES": "104857600"
+  }
+}
