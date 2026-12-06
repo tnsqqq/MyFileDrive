@@ -40,13 +40,9 @@ export default function Home() {
             Your data stays private under your own account.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-          <Suspense>
-            <Show when="signed-in">
-              <Link href="/drive" className="flex items-center gap-2 rounded-3xl bg-[#9fe870] px-7 py-4 font-semibold transition hover:bg-[#cdffad]">
-                Open MyFileDrive <ArrowRight size={18} />
-              </Link>
-            </Show>
-          </Suspense>
+            <Link href="/sign-in" className="flex items-center gap-2 rounded-3xl bg-[#9fe870] px-7 py-4 font-semibold transition hover:bg-[#cdffad]">
+              Get started <ArrowRight size={18} />
+            </Link>
           </div>
         </div>
 
