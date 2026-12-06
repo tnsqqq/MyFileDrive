@@ -107,16 +107,31 @@ export async function POST(request: NextRequest) {
     if (error instanceof Error && error.message === "Invalid path") {
       return Response.json({ error: "Invalid path" }, { status: 400 });
     }
-    const code =
-      error &&
-      typeof error === "object" &&
-      "name" in error &&
-      typeof error.name === "string"
-        ? error.name
-        : "UnknownError";
-    return Response.json(
-      { error: `Could not create upload URL (${code})` },
-      { status: 500 },
-    );
+    const awsError =
+      error && typeof error === "object"
+        ? {
+            name:
+              "name" in error && typeof error.name === "string"
+                ? error.name
+                : "Unknown",
+            code:
+              "Code" in error && typeof error.Code === "string"
+                ? error.Code
+                : "$metadata" in error &&
+                    typeof error.$metadata === "object" &&
+                    error.$metadata &&
+                    "httpStatusCode" in error.$metadata
+                  ? `HTTP_${error.$metadata.httpStatusCode}`
+                  : undefined,
+            message:
+              "message" in error && typeof error.message === "string"
+                ? error.message
+                : undefined,
+          }
+        : { name: "Unknown" };
+    return Response.json({
+      error: "Could not create upload URL",
+      ...awsError,
+    }, { status: 500 });
   }
 }

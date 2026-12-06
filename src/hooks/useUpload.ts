@@ -175,9 +175,15 @@ export function useUpload(path = "") {
           fields?: Record<string, string>;
           key?: string;
           error?: string;
+          name?: string;
+          code?: string;
+          message?: string;
         };
         if (!response.ok || !payload.url || !payload.fields) {
-          throw new Error(payload.error || "Upload could not be started");
+          const detail = [payload.error, payload.name, payload.code, payload.message]
+            .filter((value): value is string => Boolean(value))
+            .join(" — ");
+          throw new Error(detail || "Upload could not be started");
         }
 
         await new Promise<void>((resolve, reject) => {
