@@ -107,6 +107,16 @@ export async function POST(request: NextRequest) {
     if (error instanceof Error && error.message === "Invalid path") {
       return Response.json({ error: "Invalid path" }, { status: 400 });
     }
-    return Response.json({ error: "Could not create upload URL" }, { status: 500 });
+    const code =
+      error &&
+      typeof error === "object" &&
+      "name" in error &&
+      typeof error.name === "string"
+        ? error.name
+        : "UnknownError";
+    return Response.json(
+      { error: `Could not create upload URL (${code})` },
+      { status: 500 },
+    );
   }
 }
